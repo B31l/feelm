@@ -1,8 +1,9 @@
-import React, {useRef} from 'react';
+import React, {useState, useRef} from 'react';
 import SignInput from './SignInput';
-import SignText from './SignText';
+import SecurityButton from './SecurityButton';
 
 function SignForm({form, step, onSubmit, onChangeText}) {
+  const [security, setSecurity] = useState(true);
   const confirmPasswordRef = useRef();
 
   return (
@@ -21,12 +22,11 @@ function SignForm({form, step, onSubmit, onChangeText}) {
         />
       ) : (
         <>
-          {/* <SignText text="이메일" /> */}
           <SignInput
             placeholder="비밀번호"
             value={form.password}
             onChangeText={onChangeText('password')}
-            secureTextEntry
+            secureTextEntry={security}
             returnKeyType={step === 2 ? 'next' : 'done'}
             onSubmitEditing={() => {
               if (step === 2) {
@@ -36,12 +36,16 @@ function SignForm({form, step, onSubmit, onChangeText}) {
               }
             }}
           />
+          <SecurityButton
+            security={security}
+            onPress={() => setSecurity(!security)}
+          />
           {step === 2 && (
             <SignInput
               placeholder="비밀번호 확인"
               value={form.confirmPassword}
               onChangeText={onChangeText('confirmPassword')}
-              secureTextEntry
+              secureTextEntry={security}
               ref={confirmPasswordRef}
               returnKeyType="done"
               onSubmitEditing={onSubmit}

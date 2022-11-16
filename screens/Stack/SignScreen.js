@@ -134,10 +134,22 @@ function SignScreen({navigation, route}) {
           email,
           password, //
         );
-        Alert.alert('성공', '회원가입 성공');
-        // const profile = await getUser(user.uid);
-        // console.log(profile);
+        const profile = await getUser(user.uid);
+        if (!profile) {
+          createUser({
+            id: user.uid,
+            name: user.metadata.creationTime,
+            profileImageURL: null,
+          });
+        }
+        setUser(profile);
         navigation.navigate('MainTab');
+
+        // if (!profile) {
+        //   navigation.navigate('Welcome', {uid: user.uid});
+        // } else {
+        //   setUser(profile);
+        // }
       } catch (e) {
         const message = messages[e.code] || '회원가입 실패';
         Alert.alert('실패', message);
