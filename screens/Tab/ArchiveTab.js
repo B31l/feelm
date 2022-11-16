@@ -7,6 +7,7 @@ import GoSearch from '../../components/Button/GoSearch';
 import BlockTitle from '../../components/Section/BlockTitle';
 import ChickenEggAndIcon from '../../components/Section/ChickenEggAndICon';
 import Profile from '../../components/Section/Profile';
+import {useUserContext} from '../../contexts/UserContext';
 
 const MyData = require('../../json/My.json');
 
@@ -20,12 +21,13 @@ function ArchiveTab() {
     contentOffset.y < 80 ? setIsTop(true) : setIsTop(false);
   };
   const my = MyData;
+  const {user} = useUserContext();
   return (
     <ScrollView>
       <ScreenHeader title="보관함" />
       <GoSearch />
       <View style={styles.container}>
-        <Profile visibility={isTop ? true : false} name={my.name} />
+        <Profile visibility={isTop ? true : false} name={user.name} />
         <BlockTitle left="내 영화" right="최근 기록" icon="history" />
         <View style={{justifyContent: 'center', paddingLeft: 16}}>
           <ChickenEggAndIcon

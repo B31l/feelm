@@ -1,16 +1,62 @@
-import React from 'react';
-import {StyleSheet, View, Text, TextInput} from 'react-native';
+import React, {useState} from 'react';
+import {StyleSheet, View, Text, Pressable} from 'react-native';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {useUserContext} from '../../contexts/UserContext';
+
+import SignInput from '../../components/Sign/SignInput';
+import SignButton from '../../components/Sign/SignButton';
+import firestore from '@react-native-firebase/firestore';
+
+/* firestore 의 users 의 collection */
+const usersCollection = firestore().collection('users');
+
+/** set user data */
+function createUser({id, name}) {
+  return usersCollection.doc(id).set({
+    id,
+    name,
+  });
+}
 
 function WelcomeScreen() {
+  const navigation = useNavigation();
+  const {setUser} = useUserContext();
+  const {params} = useRoute();
+  const {uid} = params || {};
+  const [name, setName] = useState('');
+  const onSubmit = () => {
+    const user = {
+      id: uid,
+      name,
+    };
+    createUser(user);
+    setUser(user);
+    navigation.navigate('MainTab');
+  };
+  const onSkip = () => {
+    const user = {
+      id: uid,
+      name: `User${uid.slice(0, 8)}`,
+    };
+    createUser(user);
+    setUser(user);
+    navigation.navigate('MainTab');
+  };
   return (
     <View style={styles.container}>
       <Text style={styles.title}>환영합니다!</Text>
       <Text style={styles.description}>닉네임을 설정하세요.</Text>
-      <TextInput
-        style={styles.input}
+      <SignInput
         placeholder="닉네임 입력"
-        placeholderTextColor="#555"
+        value={name}
+        onChangeText={setName}
+        returnKeyType="done"
+        onSubmitEditing={onSubmit}
       />
+      <SignButton onSubmit={onSubmit} />
+      <Pressable style={styles.skipWrapper} onPress={onSkip}>
+        <Text style={styles.skip}>건너뛰기</Text>
+      </Pressable>
     </View>
   );
 }
@@ -22,7 +68,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 32,
-    backgroundColor: 'black',
+    backgroundColor: '#151515',
   },
   title: {
     fontSize: 32,
@@ -34,11 +80,13 @@ const styles = StyleSheet.create({
     color: 'white',
     marginBottom: 16,
   },
-  input: {
+  skipWrapper: {
+    alignItems: 'center',
     width: '100%',
-    borderWidth: 1,
-    borderRadius: 8,
-    borderColor: '#FFD63F',
+  },
+  skip: {
+    fontSize: 14,
+    color: '#ccc',
   },
 });
 export default WelcomeScreen;

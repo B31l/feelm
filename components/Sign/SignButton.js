@@ -6,7 +6,6 @@ import {
   Pressable,
   ActivityIndicator,
 } from 'react-native';
-// import {useNavigation} from '@react-navigation/native';
 
 function SignButton({loading, step, onSubmit}) {
   const stepMap = {
@@ -15,20 +14,24 @@ function SignButton({loading, step, onSubmit}) {
     2: '회원가입',
   };
   const text = stepMap[step];
-  if (loading) {
-    return (
-      <View style={styles.spinnerWrapper}>
-        <ActivityIndicator size={32} color="#FFD63F" />
-      </View>
-    );
-  }
-
   return (
-    <Pressable style={styles.container} onPress={onSubmit}>
-      <Text style={styles.text}>{text}</Text>
-    </Pressable>
+    <>
+      {loading ? (
+        <View style={styles.spinnerWrapper}>
+          <ActivityIndicator size={32} color="#FFD63F" />
+        </View>
+      ) : (
+        <Pressable style={styles.container} onPress={onSubmit}>
+          <Text style={styles.text}>{text}</Text>
+        </Pressable>
+      )}
+    </>
   );
 }
+
+SignButton.defaultProps = {
+  step: 0,
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -37,7 +40,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 48,
     marginBottom: 8,
-    // borderRadius: 8,
     borderColor: '#FFD63F',
     backgroundColor: '#FFD63F',
     color: 'white',
@@ -48,11 +50,9 @@ const styles = StyleSheet.create({
     color: 'black',
   },
   spinnerWrapper: {
-    position: 'absolute',
-    zIndex: 1,
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    height: 48,
   },
 });
 

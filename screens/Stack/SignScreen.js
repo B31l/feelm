@@ -11,11 +11,10 @@ import firestore from '@react-native-firebase/firestore';
 const usersCollection = firestore().collection('users');
 
 /** set user data */
-function createUser({id, name, profileImageURL}) {
+function createUser({id, name}) {
   return usersCollection.doc(id).set({
     id,
     name,
-    profileImageURL,
   });
 }
 
@@ -98,14 +97,10 @@ function SignScreen({navigation, route}) {
         );
         const profile = await getUser(user.uid);
         if (!profile) {
-          createUser({
-            id: user.uid,
-            name: user.metadata.creationTime,
-            profileImageURL: null,
-          });
+          navigation.navigate('Welcome', {uid: user.uid});
+        } else {
+          navigation.navigate('MainTab');
         }
-        setUser(profile);
-        navigation.navigate('MainTab');
       } catch (e) {
         const message = messages[e.code] || '로그인 실패';
         Alert.alert('실패', message);
@@ -134,22 +129,7 @@ function SignScreen({navigation, route}) {
           email,
           password, //
         );
-        const profile = await getUser(user.uid);
-        if (!profile) {
-          createUser({
-            id: user.uid,
-            name: user.metadata.creationTime,
-            profileImageURL: null,
-          });
-        }
-        setUser(profile);
-        navigation.navigate('MainTab');
-
-        // if (!profile) {
-        //   navigation.navigate('Welcome', {uid: user.uid});
-        // } else {
-        //   setUser(profile);
-        // }
+        navigation.navigate('Welcome', {uid: user.uid});
       } catch (e) {
         const message = messages[e.code] || '회원가입 실패';
         Alert.alert('실패', message);
