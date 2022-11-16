@@ -1,10 +1,8 @@
 import React, {useState} from 'react';
-import {StyleSheet, Keyboard, View, Text, Image, Alert} from 'react-native';
+import {StyleSheet, Keyboard, View, Text, Alert, Pressable} from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import SignForm from '../../components/Sign/SignForm';
 import SignButton from '../../components/Sign/SignButton';
-import GoBack from '../../components/Button/GoBack';
-import {signIn, signUp} from '../lib/auth';
-// import {getUser} from '../lib/users';
 import {useUserContext} from '../../contexts/UserContext';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
@@ -56,6 +54,7 @@ function SignScreen({navigation, route}) {
       Alert.alert('실패', message);
       return;
     }
+
     if (step === 0) {
       /* [0] 시작 화면에서 이메일 입력 후 onSubmit 호출 */
       setLoading(true);
@@ -86,6 +85,11 @@ function SignScreen({navigation, route}) {
       }
     } else if (step === 1) {
       /* [1] 로그인 화면에서 비밀번호 입력 후 onSubmit 호출 */
+      if (!password) {
+        const message = '비밀번호를 입력해주세요';
+        Alert.alert('실패', message);
+        return;
+      }
       setLoading(true);
       try {
         const {user} = await auth().signInWithEmailAndPassword(
@@ -110,6 +114,16 @@ function SignScreen({navigation, route}) {
       }
     } else if (step === 2) {
       /* [2] 회원가입 화면에서 비밀번호 및 비밀번호 확인 입력 후 onSubmit 호출 */
+      if (!password) {
+        const message = '비밀번호를 입력해주세요';
+        Alert.alert('실패', message);
+        return;
+      }
+      if (!confirmPassword) {
+        const message = '비밀번호 확인을 입력해주세요';
+        Alert.alert('실패', message);
+        return;
+      }
       if (password !== confirmPassword) {
         Alert.alert('실패', '비밀번호가 일치하지 않습니다.');
         return;
@@ -135,23 +149,10 @@ function SignScreen({navigation, route}) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.wrapper}>
-        <View style={styles.imageWrapper}>
-          <Image
-            style={styles.image}
-            source={{
-              uri: 'https://cdn.icon-icons.com/icons2/1933/PNG/512/iconfinder-video-film-camera-movie-photography-4593167_122280.png',
-            }}
-          />
+      <View style={styles.block}>
+        <View style={styles.titleWrapper}>
+          <Text style={styles.title}>Feelm</Text>
         </View>
-        <Text style={styles.title}>Feelm</Text>
-        <Text style={styles.text}>
-          {step === 0
-            ? '이메일 주소를 입력해 시작하기'
-            : step === 1
-            ? '로그인'
-            : '회원가입'}
-        </Text>
         <SignForm
           form={form}
           step={step}
@@ -163,6 +164,19 @@ function SignScreen({navigation, route}) {
           step={step}
           onSubmit={onSubmit}
         />
+        {step !== 0 && (
+          <Pressable
+            onPress={() => {
+              setStep(0);
+              return;
+            }}
+            style={{flexDirection: 'row', alignItems: 'center', width: '100%'}}>
+            <Icon name="arrow-back" color="#ccc" size={16} />
+            <Text style={{fontSize: 14, color: '#ccc', marginLeft: 4}}>
+              대신 다른 이메일 주소 사용
+            </Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -174,41 +188,52 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
-    paddingHorizontal: 16,
-    backgroundColor: 'black',
+    paddingHorizontal: 32,
+    backgroundColor: '#151515',
   },
-  wrapper: {
+  block: {
     alignItems: 'center',
     justifyContent: 'flex-start',
     width: '100%',
-    height: 448,
+    height: 424,
     paddingTop: 80,
   },
+  titleWrapper: {
+    alignItems: 'center',
+    width: '100%',
+    height: 96,
+    marginBottom: 16,
+  },
   title: {
-    fontSize: 40,
+    fontSize: 80,
     fontWeight: 'bold',
     color: 'white',
-    marginTop: 16,
+  },
+  menuWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    height: 32,
+    marginVertical: 8,
   },
   text: {
     fontSize: 16,
-    color: '#999',
-    marginBottom: 16,
-  },
-  imageWrapper: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 80,
-    height: 80,
-    borderRadius: 64,
-    backgroundColor: 'white',
-  },
-  image: {
-    width: '75%',
-    height: '75%',
+    color: 'white',
+    marginLeft: 16,
   },
   form: {
     width: '100%',
+  },
+  progress: {
+    height: 40,
+    marginTop: 16,
+  },
+  circle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: 'white',
   },
 });
 

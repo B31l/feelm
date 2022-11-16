@@ -5,7 +5,7 @@ function SignInput({...rest}, ref) {
   return (
     <TextInput
       style={styles.container} //
-      placeholderTextColor="#555"
+      placeholderTextColor="#999"
       ref={ref}
       {...rest}
     />
@@ -17,9 +17,10 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 48,
     marginBottom: 16,
-    borderRadius: 8,
-    borderColor: '#FFD63F',
-    backgroundColor: '#151515',
+    // borderRadius: 8,
+    borderWidth: 2,
+    borderColor: 'white',
+    // backgroundColor: 'white',
     fontSize: 16,
     fontWeight: 'bold',
     color: 'white',
