@@ -1,7 +1,8 @@
-## How to initialize
+## Initialization
 
-- Node JS 설치
-- Android Studio 설치
+### Step 1
+
+
 
 ## Firebase
 

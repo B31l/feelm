@@ -8,8 +8,18 @@ import BlockTitle from '../../components/Section/BlockTitle';
 import ChickenEggAndIcon from '../../components/Section/ChickenEggAndICon';
 import Profile from '../../components/Section/Profile';
 import {useUserContext} from '../../contexts/UserContext';
+import firestore from '@react-native-firebase/firestore';
 
 const MyData = require('../../json/My.json');
+
+/* firestore 의 users 의 collection */
+const usersCollection = firestore().collection('users');
+
+/** get user data (by id) */
+async function getUser(id) {
+  const doc = await usersCollection.doc(id).get();
+  return doc.data();
+}
 
 // 수정 완
 function ArchiveTab() {
@@ -22,6 +32,7 @@ function ArchiveTab() {
   };
   const my = MyData;
   const {user} = useUserContext();
+  const profile = getUser(user.id);
   return (
     <ScrollView>
       <ScreenHeader title="보관함" />

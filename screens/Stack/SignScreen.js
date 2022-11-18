@@ -49,11 +49,11 @@ function SignScreen({navigation, route}) {
     Keyboard.dismiss();
     const {email, password, confirmPassword} = form;
     if (!email) {
+      /* [1] 로그인 화면에서 비밀번호 입력 후 onSubmit 호출 */
       const message = '이메일을 입력해주세요';
       Alert.alert('실패', message);
       return;
     }
-
     if (step === 0) {
       /* [0] 시작 화면에서 이메일 입력 후 onSubmit 호출 */
       setLoading(true);
@@ -99,6 +99,7 @@ function SignScreen({navigation, route}) {
         if (!profile) {
           navigation.navigate('Welcome', {uid: user.uid});
         } else {
+          setUser(user);
           navigation.navigate('MainTab');
         }
       } catch (e) {

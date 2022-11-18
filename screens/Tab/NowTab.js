@@ -13,4 +13,5 @@ function NowTab() {
     </>
   );
 }
+
 export default NowTab;
