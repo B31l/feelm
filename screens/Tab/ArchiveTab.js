@@ -75,15 +75,16 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   block: {
-    height: 80,
     flexDirection: 'column',
-    justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#222',
+    justifyContent: 'center',
+    height: 80,
     marginBottom: 16,
     marginHorizontal: 16,
+    backgroundColor: '#222',
     borderRadius: 8,
     elevation: 5,
   },
 });
+
 export default ArchiveTab;

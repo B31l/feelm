@@ -38,11 +38,11 @@ function GoAlertAndSetting({color}) {
 
 const styles = StyleSheet.create({
   icon: {
+    alignItems: 'flex-end',
+    justifyContent: 'center',
     width: 32,
     height: 32,
     borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'flex-end',
   },
 });
 

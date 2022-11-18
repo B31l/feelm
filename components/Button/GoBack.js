@@ -31,8 +31,8 @@ const styles = StyleSheet.create({
     height: 32,
   },
   icon: {
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
     width: 32,
     height: 32,
   },
