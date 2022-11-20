@@ -17,7 +17,14 @@ function ScreenHeader({
             ...styles.wrapper,
             justifyContent: align ? 'center' : 'flex-start',
           }}>
-          <Text style={{color, fontSize, fontWeight: 'bold'}}>{title}</Text>
+          <Text
+            style={{
+              color,
+              fontSize,
+              fontWeight: 'bold',
+            }}>
+            {title}
+          </Text>
         </View>
       </View>
     );

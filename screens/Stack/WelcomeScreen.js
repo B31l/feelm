@@ -10,7 +10,7 @@ import firestore from '@react-native-firebase/firestore';
 /* firestore 의 users 의 collection */
 const usersCollection = firestore().collection('users');
 
-/** set user data */
+/** create user data (by id, name) */
 function createUser({id, name}) {
   return usersCollection.doc(id).set({
     id,
@@ -31,7 +31,7 @@ function WelcomeScreen() {
     };
     createUser(user);
     setUser(user);
-    navigation.navigate('MainTab');
+    // navigation.navigate('MainTab');
   };
   const onSkip = () => {
     const user = {
@@ -40,7 +40,7 @@ function WelcomeScreen() {
     };
     createUser(user);
     setUser(user);
-    navigation.navigate('MainTab');
+    // navigation.navigate('MainTab');
   };
   return (
     <View style={styles.container}>
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#151515',
   },
   title: {
-    fontSize: 32,
+    fontSize: 64,
     fontWeight: 'bold',
     color: 'white',
   },

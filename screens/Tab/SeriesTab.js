@@ -4,7 +4,6 @@ import ScreenHeader from '../../components/Header/ScreenHeader';
 import GoSearch from '../../components/Button/GoSearch';
 import CustomSeries from '../../components/Section/CustomSeries';
 
-// 수정 완
 function SeriesTab() {
   return (
     <View style={styles.container}>

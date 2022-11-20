@@ -20,9 +20,6 @@ function SeriesInfo({route}) {
       <GoSearch />
       <View style={styles.container}>
         <View style={styles.info}>
-          {/* <ChickenEgg head="크리에이터" body={series.creator} width="40%" />
-          <ChickenEgg head="작품 수" body={series.refer.length} width="30%" />
-          <ChickenEgg head="좋아요 수" body={series.like} width="30%" /> */}
           <View style={styles.about}>
             <Text style={styles.text}>{series.creator}</Text>
             <View style={styles.seriesLike}>

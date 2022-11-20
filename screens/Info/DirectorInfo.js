@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, View, Text, Image} from 'react-native';
+import {StyleSheet, View, Text} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
 import GoBack from '../../components/Button/GoBack';
 import GoSearch from '../../components/Button/GoSearch';
@@ -33,7 +33,6 @@ function DirectorInfo({route}) {
                 source={{uri: director.imageURL}}
               />
             </View>
-            {/* <ChickenEgg width="40%" /> */}
           </View>
 
           <View style={{...styles.block_p, flex: 1, justifyContent: 'center'}}>

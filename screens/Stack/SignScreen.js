@@ -10,14 +10,6 @@ import firestore from '@react-native-firebase/firestore';
 /* firestore 의 users 의 collection */
 const usersCollection = firestore().collection('users');
 
-/** set user data */
-function createUser({id, name}) {
-  return usersCollection.doc(id).set({
-    id,
-    name,
-  });
-}
-
 /** get user data (by id) */
 async function getUser(id) {
   const doc = await usersCollection.doc(id).get();
@@ -26,14 +18,14 @@ async function getUser(id) {
 
 /** 로그인 or 회원가입 화면 */
 function SignScreen({navigation, route}) {
+  const {setUser} = useUserContext();
   const [step, setStep] = useState(0);
+  const [loading, setLoading] = useState();
   const [form, setForm] = useState({
     email: '',
     password: '',
     confirmPassword: '',
   });
-  const [loading, setLoading] = useState();
-  const {setUser} = useUserContext();
   const onChangeText = name => value => {
     setForm({...form, [name]: value});
   };
@@ -48,33 +40,38 @@ function SignScreen({navigation, route}) {
     };
     Keyboard.dismiss();
     const {email, password, confirmPassword} = form;
+
+    /* [예외 처리] 이메일이 없음 */
     if (!email) {
-      /* [1] 로그인 화면에서 비밀번호 입력 후 onSubmit 호출 */
       const message = '이메일을 입력해주세요';
       Alert.alert('실패', message);
       return;
     }
+
+    /* 이메일 입력 */
     if (step === 0) {
-      /* [0] 시작 화면에서 이메일 입력 후 onSubmit 호출 */
       setLoading(true);
       try {
-        const {user} = await auth().signInWithEmailAndPassword(
-          email,
-          'tempPassword',
-        );
-        setStep(1); // 이동 -> 회원가입
+        await auth().signInWithEmailAndPassword(email, '임시비밀번호'); // 입력한 이메일 주소로 가입된 계정이 있는지 확인
+        // [주의] 사용자가 password를 '임시비밀번호'로 설정했을 경우, 다음 코드가 실행될 수 있음에 주의한다.
+        // '임시비밀번호'는 설정할 수 없는 값으로 정해야 하며, 따라서 이에 대한 별도의 예외 처리가 필요하다.
+        setStep(1);
       } catch (e) {
         switch (e.code) {
+          /* [예외 처리] 이메일이 유효하지 않음 */
           case 'auth/invalid-email':
             Alert.alert('실패', '유효하지 않은 이메일 주소입니다.');
             break;
+          /* [이동] 로그인  */
           case 'auth/email-already-in-use':
           case 'auth/wrong-password':
             setStep(1);
             break;
+          /* [이동] 회원가입 */
           case 'auth/user-not-found':
             setStep(2);
             break;
+          /* [예외 처리] 알 수 없는 오류 */
           default:
             Alert.alert('실패', '알 수 없는 오류');
             break;
@@ -83,7 +80,8 @@ function SignScreen({navigation, route}) {
         setLoading(false);
       }
     } else if (step === 1) {
-      /* [1] 로그인 화면에서 비밀번호 입력 후 onSubmit 호출 */
+      /* 로그인: 비밀번호 입력 */
+      /* [예외 처리] 비밀번호가 없음 */
       if (!password) {
         const message = '비밀번호를 입력해주세요';
         Alert.alert('실패', message);
@@ -95,6 +93,7 @@ function SignScreen({navigation, route}) {
           email,
           password, //
         );
+        console.log(user);
         const profile = await getUser(user.uid);
         if (!profile) {
           navigation.navigate('Welcome', {uid: user.uid});
@@ -109,17 +108,20 @@ function SignScreen({navigation, route}) {
         setLoading(false);
       }
     } else if (step === 2) {
-      /* [2] 회원가입 화면에서 비밀번호 및 비밀번호 확인 입력 후 onSubmit 호출 */
+      /* 회원가입: 비밀번호 및 비밀번호 확인 입력 */
+      /* [예외 처리] 비밀번호가 없음 */
       if (!password) {
         const message = '비밀번호를 입력해주세요';
         Alert.alert('실패', message);
         return;
       }
+      /* [예외 처리] 비밀번호 확인이 없음 */
       if (!confirmPassword) {
         const message = '비밀번호 확인을 입력해주세요';
         Alert.alert('실패', message);
         return;
       }
+      /* [예외 처리] 비밀번호가 일치하지 않음 */
       if (password !== confirmPassword) {
         Alert.alert('실패', '비밀번호가 일치하지 않습니다.');
         return;
@@ -144,7 +146,13 @@ function SignScreen({navigation, route}) {
     <View style={styles.container}>
       <View style={styles.block}>
         <View style={styles.titleWrapper}>
-          <Text style={styles.title}>Feelm</Text>
+          <Text style={styles.title}>
+            {step === 0
+              ? '이메일로 시작하기'
+              : step === 1
+              ? '로그인'
+              : '회원가입'}
+          </Text>
         </View>
         <SignForm
           form={form}
@@ -192,13 +200,14 @@ const styles = StyleSheet.create({
     paddingTop: 80,
   },
   titleWrapper: {
+    justifyContent: 'flex-end',
     alignItems: 'center',
     width: '100%',
     height: 96,
     marginBottom: 16,
   },
   title: {
-    fontSize: 80,
+    fontSize: 40,
     fontWeight: 'bold',
     color: 'white',
   },

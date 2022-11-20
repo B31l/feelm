@@ -8,19 +8,25 @@ function BlockTitle({left, right, icon}) {
       <Text style={styles.left}>{left}</Text>
       <View style={styles.rightWrapper}>
         <Text style={styles.right}>{right}</Text>
-        <Icon name={icon} color="#777" size={24} />
+        {icon && <Icon name={icon} color="#777" size={24} />}
       </View>
     </View>
   );
 }
+
+BlockTitle.defaultProps = {
+  right: '',
+  icon: '',
+};
 
 const styles = StyleSheet.create({
   blockTitle: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 0,
-    marginHorizontal: 24,
+    height: 24,
+    marginTop: 16,
+    marginBottom: 8,
   },
   left: {
     color: 'white',

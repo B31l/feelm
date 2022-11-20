@@ -7,7 +7,7 @@ import GoBack from '../../components/Button/GoBack';
 import GoSearch from '../../components/Button/GoSearch';
 import MovieInfoHeader from '../../components/Header/MovieInfoHeader';
 import MyTabBacground from '../../components/Section/MyTabBackground';
-import BlockTitle from '../../components/Section/BlockTitle';
+import BlockTitle from '../../components/Archive/BlockTitle';
 import ImageModal from 'react-native-image-modal';
 
 const MovieData = require('../../json/Movie.json').items;
