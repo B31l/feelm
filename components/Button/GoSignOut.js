@@ -1,6 +1,6 @@
 import React from 'react';
+import {BackHandler} from 'react-native';
 import {StyleSheet, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import {useUserContext} from '../../contexts/UserContext';
@@ -8,8 +8,7 @@ import auth from '@react-native-firebase/auth';
 
 /** 검색 */
 function GoSignOut({color = 'white'}) {
-  const navigation = useNavigation();
-  const {user, setUser} = useUserContext();
+  const {setUser} = useUserContext();
   return (
     <View style={styles.container}>
       <View style={styles.icon}>
@@ -18,7 +17,9 @@ function GoSignOut({color = 'white'}) {
           size={20}
           color={color}
           onPress={() => {
-            console.log('로그아웃');
+            auth().signOut();
+            setUser(null);
+            BackHandler.exitApp();
           }}
         />
       </View>

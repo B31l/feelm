@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, ScrollView, View, Text} from 'react-native';
+import {StyleSheet, ScrollView, View} from 'react-native';
 
 import ScreenHeader from '../../components/Header/ScreenHeader';
 import GoSearch from '../../components/Button/GoSearch';
@@ -11,10 +11,9 @@ import CardListBlock from '../../components/Archive/CardListBlock';
 
 import {useUserContext} from '../../contexts/UserContext';
 
-// 수정 완
 function ArchiveTab() {
   const {user} = useUserContext();
-  const title = `${user.name.trim()}'s 보관함`;
+  const title = `${user?.name.trim()}'s 보관함`;
 
   return (
     <View style={styles.container}>

@@ -3,6 +3,7 @@ import {StyleSheet, Keyboard, View, Text, Alert, Pressable} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import SignForm from '../../components/Sign/SignForm';
 import SignButton from '../../components/Sign/SignButton';
+import Loading from '../../components/Sign/Loading';
 import {useUserContext} from '../../contexts/UserContext';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
@@ -18,6 +19,8 @@ async function getUser(id) {
 
 /** 로그인 or 회원가입 화면 */
 function SignScreen({navigation, route}) {
+  const [foo, setFoo] = useState(true);
+  setTimeout(() => setFoo(false), 1500);
   const {setUser} = useUserContext();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState();
@@ -93,13 +96,11 @@ function SignScreen({navigation, route}) {
           email,
           password, //
         );
-        console.log(user);
         const profile = await getUser(user.uid);
         if (!profile) {
           navigation.navigate('Welcome', {uid: user.uid});
         } else {
-          setUser(user);
-          navigation.navigate('MainTab');
+          setUser(profile);
         }
       } catch (e) {
         const message = messages[e.code] || '로그인 실패';
@@ -143,43 +144,50 @@ function SignScreen({navigation, route}) {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.block}>
-        <View style={styles.titleWrapper}>
-          <Text style={styles.title}>
-            {step === 0
-              ? '이메일로 시작하기'
-              : step === 1
-              ? '로그인'
-              : '회원가입'}
-          </Text>
-        </View>
-        <SignForm
-          form={form}
-          step={step}
-          onSubmit={onSubmit}
-          onChangeText={onChangeText}
-        />
-        <SignButton
-          loading={loading} //
-          step={step}
-          onSubmit={onSubmit}
-        />
-        {step !== 0 && (
-          <Pressable
-            onPress={() => {
-              setStep(0);
-              return;
-            }}
-            style={{flexDirection: 'row', alignItems: 'center', width: '100%'}}>
-            <Icon name="arrow-back" color="#ccc" size={16} />
-            <Text style={{fontSize: 14, color: '#ccc', marginLeft: 4}}>
-              대신 다른 이메일 주소 사용
+    <>
+      <View style={styles.container}>
+        <View style={styles.block}>
+          <View style={styles.titleWrapper}>
+            <Text style={styles.title}>
+              {step === 0
+                ? '이메일로 시작하기'
+                : step === 1
+                ? '로그인'
+                : '회원가입'}
             </Text>
-          </Pressable>
-        )}
+          </View>
+          <SignForm
+            form={form}
+            step={step}
+            onSubmit={onSubmit}
+            onChangeText={onChangeText}
+          />
+          <SignButton
+            loading={loading} //
+            step={step}
+            onSubmit={onSubmit}
+          />
+          {step !== 0 && (
+            <Pressable
+              onPress={() => {
+                setStep(0);
+                return;
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                width: '100%',
+              }}>
+              <Icon name="arrow-back" color="#ccc" size={16} />
+              <Text style={{fontSize: 14, color: '#ccc', marginLeft: 4}}>
+                대신 다른 이메일 주소 사용
+              </Text>
+            </Pressable>
+          )}
+        </View>
       </View>
-    </View>
+      {foo && <Loading />}
+    </>
   );
 }
 

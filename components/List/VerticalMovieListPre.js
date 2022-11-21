@@ -18,11 +18,11 @@ function VerticalMovieList({data, width = 64, height = 64, borderRadius = 8}) {
       <View style={{...styles.movieUl, width, height, borderRadius}}>
         <Image
           style={{...styles.movieLi, borderRadius}}
-          source={{uri: item.movieImg}}
+          source={{uri: item.moviePosterImg}}
         />
       </View>
       <View style={{width: '100%'}}>
-        <Text style={{fontSize: 16, color: 'black'}}>{item.movieTitle}</Text>
+        <Text style={{fontSize: 16, color: 'white'}}>{item.movieTitle}</Text>
         {/* <Text style={{fontSize: 12}}>{item.tag.join(' / ')}</Text> */}
       </View>
     </TouchableOpacity>

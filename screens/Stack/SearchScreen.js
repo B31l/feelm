@@ -14,9 +14,10 @@ function SearchScreen() {
       return;
     }
     axios
-      .get(`http://10.0.2.2:8080/search/${text}`)
-      .then(response => response.data._embedded.movieDataList)
-      // .then(response => response.map(item => item.movieTitle))
+      .get(`http://43.201.129.179:8080/search/${text}`)
+      .then(response => response.request._response)
+      .then(response => JSON.parse(response))
+      .then(response => response.movieSearchDto.content)
       .then(response => {
         console.log(response);
         setList(response);

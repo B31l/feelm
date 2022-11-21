@@ -1,0 +1,129 @@
+{
+    "movieDto": {
+      "movieId": 434119,
+      "moviePosterImg": "https://image.tmdb.org/t/p/w500/61ZXVq9I2nzC9kcgTga7DYPegeG.jpg",
+      "movieBackDropImg": "https://image.tmdb.org/t/p/w500/t1Sa20jb2Y1qU4c4zbGBYgbkVFz.jpg",
+      "genreList": "액션|드라마|",
+      "movieTitle": "공조",
+      "overview": "동판을 찾아야만 하는 북한은 남한으로 숨어든 조직의 리더 차기성을 잡기 위해  역사상 최초의 남북 공조수사를 요청하고, 그 적임자로 철령을 서울에 파견한다. 한편, 북한의 속내가 의심스런 남한은 먼저 차기성을 잡기 위한 작전을 계획하고, 정직 처분 중인 생계형 형사 강진태에게 공조수사를 위장한 철령의 밀착 감시를 지시한다. 임무를 완수해야 하는 철령과 임무를 막아야만 하는 진태. 그들에게 주어진 시간은 단 3일, 한 팀이 될 수 없는 남북 형사의 예측불가 공조수사가 시작되는데...",
+      "movieReleaseDate": "2017-01-18",
+      "directorList": "1863287|",
+      "actorList": "544107|84996|123766|93996|1418580|1252045|123824|223348|1204991|20264|1257669|1330446|1254975|1631996|2128935|2491478|2111569|2054220|"
+    },
+    "peopleSearchDtoList": [
+      {
+        "peopleId": 1863287,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/aIPn7uPepuUimua1Ibxd3aqOiBH.jpg",
+        "peopleName": "김성훈",
+        "department": "제작 및 연출"
+      },
+      {
+        "peopleId": 544107,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/p2OwuwCGsQnrvGhexe9FfJTEnQ1.jpg",
+        "peopleName": "현빈",
+        "department": "배우"
+      },
+      {
+        "peopleId": 84996,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/y6L2EsmnbnCFxCgfHR2oeL7oQoo.jpg",
+        "peopleName": "유해진",
+        "department": "배우"
+      },
+      {
+        "peopleId": 123766,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/nNZzUKARziU8V77Hh8xIJ89neRu.jpg",
+        "peopleName": "김주혁",
+        "department": "배우"
+      },
+      {
+        "peopleId": 93996,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/u0hl8WSswFhKVaKwaMAERU0xUJk.jpg",
+        "peopleName": "장영남",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1418580,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/1cZ40lS8BomxgOl2obltRsiefZ7.jpg",
+        "peopleName": "이동휘",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1252045,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/bYsSlDKTRL4uZwiHDjVJUrCQhMd.jpg",
+        "peopleName": "윤아",
+        "department": "배우"
+      },
+      {
+        "peopleId": 123824,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/v4O5Ua8MDKO6UFnz3TWuzA0ujrX.jpg",
+        "peopleName": "공정환 ",
+        "department": "배우"
+      },
+      {
+        "peopleId": 223348,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/aSmGFNeX7mnm5gXaY0LNGauS1MK.jpg",
+        "peopleName": "이해영",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1204991,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/5UeL4Q7wJItQwTYEA0FUVR4Btf1.jpg",
+        "peopleName": "박민하",
+        "department": "배우"
+      },
+      {
+        "peopleId": 20264,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/buZqD31REGoeg8wTRRyPVGidsfl.jpg",
+        "peopleName": "전국환",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1257669,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/vCHrubcNvkaOnCI2DkHcRwdM7Q.jpg",
+        "peopleName": "엄효섭",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1330446,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/sBlRj4X080M41DefQWY6tuV4Q10.jpg",
+        "peopleName": "이이경",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1254975,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/ajYk4UgT4hYCvfo0LA1SFJt9mTU.jpg",
+        "peopleName": "신현빈",
+        "department": "배우"
+      },
+      {
+        "peopleId": 1631996,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/vxrBZKHegGuOGtB1cgcMpDd33hd.jpg",
+        "peopleName": "박진우",
+        "department": "배우"
+      },
+      {
+        "peopleId": 2128935,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/zIID8SaTRzQnfWUOHCeYSS7vIQS.jpg",
+        "peopleName": "박형수",
+        "department": "배우"
+      },
+      {
+        "peopleId": 2491478,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/1OX2CmM4EbMg6Kopm8T4IMwok2n.jpg",
+        "peopleName": "신문성",
+        "department": "배우"
+      },
+      {
+        "peopleId": 2111569,
+        "peopleProfilePath": null,
+        "peopleName": "Dash You",
+        "department": "배우"
+      },
+      {
+        "peopleId": 2054220,
+        "peopleProfilePath": "https://image.tmdb.org/t/p/w500/sGEVz3KHa7LVuD0YOvMa4X3Q6fE.jpg",
+        "peopleName": "김준한",
+        "department": "배우"
+      }
+    ]
+  }

@@ -1,0 +1,96 @@
+{
+    "peopleDto": {
+      "peopleId": 544107,
+      "peopleProfilePath": "https://image.tmdb.org/t/p/w500/p2OwuwCGsQnrvGhexe9FfJTEnQ1.jpg",
+      "peopleName": "현빈",
+      "peopleCastList": "91073|252519|269340|434119|478187|676266|736820|610251|65847|40211|36181|542836|606400|54543|",
+      "peopleCrewList": null,
+      "department": "배우"
+    },
+    "movieSearchDtoList": [
+      {
+        "movieId": 91073,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/nZjvwQ4bwPW7bBVCCQKUDWwk8Jm.jpg",
+        "movieTitle": "만추",
+        "movieReleaseDate": "2010-01-29"
+      },
+      {
+        "movieId": 252519,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/40DlddW58VNiYmGAGCD17X5Q3mF.jpg",
+        "movieTitle": "나는 행복합니다",
+        "movieReleaseDate": "2008-10-10"
+      },
+      {
+        "movieId": 269340,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/yez6mPmyiqs8Vqk2Bbghbmh8cRG.jpg",
+        "movieTitle": "역린",
+        "movieReleaseDate": "2014-04-30"
+      },
+      {
+        "movieId": 434119,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/61ZXVq9I2nzC9kcgTga7DYPegeG.jpg",
+        "movieTitle": "공조",
+        "movieReleaseDate": "2017-01-18"
+      },
+      {
+        "movieId": 478187,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/gsNBN2EGfC9Ghpu7igloiIuzrCA.jpg",
+        "movieTitle": "꾼",
+        "movieReleaseDate": "2017-11-22"
+      },
+      {
+        "movieId": 676266,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/1UqYbqgVxgFQ5JXca386AjyURjN.jpg",
+        "movieTitle": "아프리카의 눈물",
+        "movieReleaseDate": "2011-03-24"
+      },
+      {
+        "movieId": 736820,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/8FPbEnvnjMP7PoU63QQpV7IjMKU.jpg",
+        "movieTitle": "공조 2: 인터내셔날",
+        "movieReleaseDate": "2022-09-07"
+      },
+      {
+        "movieId": 610251,
+        "moviePosterImg": null,
+        "movieTitle": "하얼빈",
+        "movieReleaseDate": ""
+      },
+      {
+        "movieId": 65847,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/xuKjuaBlK2tLzFtQvUGjo5oB36u.jpg",
+        "movieTitle": "사랑한다, 사랑하지 않는다",
+        "movieReleaseDate": "2011-03-03"
+      },
+      {
+        "movieId": 40211,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/wF7AFnIMhKa4RPqcEvFmT2dMdot.jpg",
+        "movieTitle": "백만장자의 첫사랑",
+        "movieReleaseDate": "2006-02-09"
+      },
+      {
+        "movieId": 36181,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/3kK3JgTnnyCfgQiSq8cyvqz4Zpj.jpg",
+        "movieTitle": "돌려차기",
+        "movieReleaseDate": "2004-07-23"
+      },
+      {
+        "movieId": 542836,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/imd5SWNlfs0uoaDftLvb9ZlgLKr.jpg",
+        "movieTitle": "협상",
+        "movieReleaseDate": "2018-09-19"
+      },
+      {
+        "movieId": 606400,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/sp0IyYfbGlfQgr9vSMfXW0Tfioh.jpg",
+        "movieTitle": "교섭",
+        "movieReleaseDate": "2022-12-31"
+      },
+      {
+        "movieId": 54543,
+        "moviePosterImg": "https://image.tmdb.org/t/p/w500/aOoxXiA0MoMS9PxtYqOXvbc9QMi.jpg",
+        "movieTitle": "키다리 아저씨",
+        "movieReleaseDate": "2005-01-13"
+      }
+    ]
+  }

@@ -1,11 +1,8 @@
 import React, {useEffect} from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {useUserContext} from '../contexts/UserContext';
-// import {getUser} from '../lib/users';
-import {subscribeAuth} from '../lib/auth';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
-import SplashScreen from 'react-native-splash-screen';
 
 /* Sign */
 import SignScreen from './Stack/SignScreen';
@@ -30,7 +27,8 @@ export async function getUser(id) {
 }
 
 function RootStack() {
-  SplashScreen.hide();
+  // SplashScreen.hide();
+
   const {user, setUser} = useUserContext();
   useEffect(() => {
     const unsubscribe = auth().onAuthStateChanged(async currentUser => {
@@ -39,9 +37,7 @@ function RootStack() {
         // SplashScreen.hide();
         return;
       }
-
       const profile = await getUser(currentUser.uid);
-      console.log('profile', profile);
       if (!profile) {
         return;
       }
