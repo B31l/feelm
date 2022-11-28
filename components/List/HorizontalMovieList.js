@@ -36,7 +36,7 @@ function HorizontalMovieList({
   const renderItem = ({item}) => (
     <View style={styles.movieUl}>
       <TouchableOpacity
-        onPress={() => navigation.navigate('MovieInfo', {propsId: item.id})}>
+        onPress={() => navigation.navigate('MovieInfo', {movieId: item.id})}>
         <Image style={styles.movieLi} source={{uri: item.posterImageURL}} />
       </TouchableOpacity>
     </View>

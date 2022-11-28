@@ -4,26 +4,26 @@ import CardList from '../List/CardList';
 
 function CardListBlock() {
   const windowWidth = Math.round(Dimensions.get('window').width);
-  const width = (windowWidth - 32 - 16) / 3;
+  const width = (windowWidth - 16 - 16) / 4;
   return (
     <View style={styles.container}>
       <CardList
         width={width}
+        borderColor="#FFD63F"
         title="좋아요"
         iconName="favorite"
-        iconColor="#FFD63F"
       />
       <CardList
         width={width}
+        borderColor="#FFD63F"
         title="보고 싶어요"
         iconName="bookmark"
-        iconColor="#FFD63F"
       />
       <CardList
         width={width}
+        borderColor="#FFD63F"
         title="봤어요"
         iconName="visibility"
-        iconColor="#FFD63F"
       />
     </View>
   );

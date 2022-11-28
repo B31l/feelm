@@ -1,19 +1,25 @@
-import React, {useEffect} from 'react';
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
 import GoSearch from '../../components/Button/GoSearch';
-import NewNow from '../../components/List/NewNow';
-import SplashScreen from 'react-native-splash-screen';
+import NowList from '../../components/List/NowList';
 
 function NowTab() {
-  const now = [1, 2, 3, 4, 5];
-
   return (
-    <>
+    <View style={styles.container}>
       <ScreenHeader title="상영작" />
       <GoSearch />
-      <NewNow propsRefer={now} />
-    </>
+      <NowList />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#151515',
+    paddingTop: 96,
+  },
+});
 
 export default NowTab;

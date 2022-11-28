@@ -19,6 +19,7 @@
     "@react-navigation/native": "^6.0.13",
     "@react-navigation/native-stack": "^6.9.0",
     "axios": "^0.27.2",
+    "qs": "^6.11.0",
     "react": "18.1.0",
     "react-native": "0.70.1",
     "react-native-fast-image": "^8.6.3",
@@ -31,6 +32,7 @@
     "react-native-select-dropdown": "^3.0.1",
     "react-native-splash-screen": "^3.3.0",
     "react-native-switch-toggle": "^2.2.1",
+    "react-native-tab-view": "^3.3.0",
     "react-native-vector-icons": "^9.2.0"
   },
   "devDependencies": {

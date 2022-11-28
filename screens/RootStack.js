@@ -14,9 +14,8 @@ import SearchScreen from './Stack/SearchScreen';
 import SettingScreen from './Stack/SettingScreen';
 
 /* Info */
-import ActorInfo from './Info/ActorInfo';
-import DirectorInfo from './Info/DirectorInfo';
 import MovieInfo from './Info/MovieInfo';
+import PeopleInfo from './Info/PeopleInfo';
 import SeriesInfo from './Info/SeriesInfo';
 
 const Stack = createNativeStackNavigator();
@@ -81,18 +80,13 @@ function RootStack() {
       />
 
       <Stack.Screen
-        name="ActorInfo"
-        component={ActorInfo}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
-        name="DirectorInfo"
-        component={DirectorInfo}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
         name="MovieInfo"
         component={MovieInfo}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="PeopleInfo"
+        component={PeopleInfo}
         options={{headerShown: false}}
       />
       <Stack.Screen

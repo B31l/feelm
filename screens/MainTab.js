@@ -9,26 +9,22 @@ const Tab = createBottomTabNavigator();
 
 function MainTab() {
   const screenOptions = {
-    tabBarActiveTintColor: '#FFD63F',
-    tabBarInactiveTintColor: 'gray',
+    tabBarActiveTintColor: '#ff7f00',
+    tabBarInactiveTintColor: 'black',
     tabBarLabelStyle: {
       fontSize: 12,
     },
     tabBarStyle: {
       height: 48,
-      marginTop: -8,
       paddingHorizontal: 32,
-      backgroundColor: 'black',
-      borderTopWidth: 0,
+      backgroundColor: '#fafafa',
     },
     // tabBarShowLabel: false,
   };
 
   const headerOptions = iconName => ({
     headerShown: false,
-    tabBarIcon: ({color, size}) => (
-      <Icon name={iconName} color={color} size={size} />
-    ),
+    tabBarIcon: ({color}) => <Icon name={iconName} color={color} size={24} />,
   });
 
   return (

@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   left: {
-    color: 'white',
+    color: 'black',
     fontWeight: 'bold',
   },
   rightWrapper: {

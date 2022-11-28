@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 /** 뒤로가기 */
-function GoBack({color = '#FFD63F'}) {
+function GoBack({color = '#ff7f00'}) {
   const navigation = useNavigation();
   return (
     <View style={styles.container}>

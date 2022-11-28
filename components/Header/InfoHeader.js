@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 
-function MovieInfoHeader({visibility, title}) {
+function InfoHeader({title, visibility = true}) {
   if (visibility) {
     return (
       <View style={styles.container}>
@@ -18,8 +18,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 1,
     width: '100%',
-    height: 64,
-    backgroundColor: 'white',
+    height: 96,
+    backgroundColor: '#151515',
     flexDirection: 'row',
     alignItems: 'flex-end',
   },
@@ -28,14 +28,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    height: 36,
-    paddingHorizontal: 24,
+    height: 32,
+    marginTop: 48,
+    marginBottom: 16,
   },
   title: {
-    color: '#333',
+    color: 'white',
     fontSize: 20,
     fontWeight: 'bold',
   },
 });
 
-export default MovieInfoHeader;
+export default InfoHeader;

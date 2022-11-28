@@ -24,9 +24,8 @@ function ArchiveTab() {
       <ScrollView>
         <BlockTitle left="개요" />
         <SummaryBlock name={user.name} />
-        <BlockTitle left="영화" />
-        <CardListBlock />
         <BlockTitle left="시리즈" right="생성" icon="add" />
+        <CardListBlock />
       </ScrollView>
     </View>
   );
@@ -37,7 +36,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: 80,
     backgroundColor: '#151515',
-    paddingHorizontal: 16,
+    paddingHorizontal: 8,
   },
   ImageBackground: {
     width: '100%',
