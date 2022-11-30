@@ -11,9 +11,11 @@ import {
 import axios from 'axios';
 import {useNavigation} from '@react-navigation/native';
 
+const WINDOW_WIDTH = Math.round(Dimensions.get('window').width);
+
 function NowList() {
   const navigation = useNavigation();
-  const windowWidth = Math.round(Dimensions.get('window').width);
+
   const [data, setData] = useState([]); // 상영 데이터
 
   useEffect(() => {
@@ -38,21 +40,18 @@ function NowList() {
   const renderItem = ({item}) => {
     return (
       <TouchableOpacity
-        style={{...styles.block, width: windowWidth}}
+        style={styles.block}
         onPress={() =>
           navigation.navigate('MovieInfo', {movieId: item.movieId})
         }>
-        <View style={{backgroundColor: 'black'}} />
         <Image
-          style={styles.posterImageURL}
+          style={styles.moviePosterImg}
           source={{uri: item.moviePosterImg}}
         />
         <View style={styles.textWrapper}>
-          <Text style={[styles.text, styles.movieTItle]}>
-            {item.movieTitle}
-          </Text>
-          <Text style={styles.text}>{item.movieReleaseDate}</Text>
-          <Text style={styles.text}>
+          <Text style={styles.text.movieTitle}>{item.movieTitle}</Text>
+          <Text style={styles.text.default}>{item.movieReleaseDate}</Text>
+          <Text style={styles.text.default}>
             {item.genreList.slice(0, -1).split('|').join(' / ')}
           </Text>
         </View>
@@ -86,10 +85,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#fafafa',
   },
   block: {
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
+    width: WINDOW_WIDTH,
   },
-  posterImageURL: {
+  moviePosterImg: {
     width: 240,
     height: 360,
     borderWidth: 2,
@@ -103,11 +103,15 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   text: {
-    fontSize: 16,
-  },
-  movieTItle: {
-    fontSize: 24,
-    fontWeight: 'bold',
+    default: {
+      color: 'black',
+      fontSize: 16,
+    },
+    movieTitle: {
+      color: 'black',
+      fontSize: 24,
+      fontWeight: 'bold',
+    },
   },
 });
 

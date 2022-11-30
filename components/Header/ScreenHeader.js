@@ -1,35 +1,33 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 
-function ScreenHeader({
-  title,
-  visibility = true,
-  align = false,
-  backgroundColor = 'transparent',
-  color = 'white',
-  fontSize = 20,
-}) {
-  if (visibility) {
-    return (
-      <View style={{...styles.container, backgroundColor}}>
-        <View
+function ScreenHeader({title, align, backgroundColor, color, fontSize}) {
+  return (
+    <View style={{...styles.container, backgroundColor}}>
+      <View
+        style={{
+          ...styles.wrapper,
+          justifyContent: align ? 'center' : 'flex-start',
+        }}>
+        <Text
           style={{
-            ...styles.wrapper,
-            justifyContent: align ? 'center' : 'flex-start',
+            color,
+            fontSize,
+            fontWeight: 'bold',
           }}>
-          <Text
-            style={{
-              color,
-              fontSize,
-              fontWeight: 'bold',
-            }}>
-            {title}
-          </Text>
-        </View>
+          {title}
+        </Text>
       </View>
-    );
-  }
+    </View>
+  );
 }
+
+ScreenHeader.defaultProps = {
+  align: false,
+  backgroundColor: 'transparent',
+  color: 'black',
+  fontSize: 20,
+};
 
 const styles = StyleSheet.create({
   container: {

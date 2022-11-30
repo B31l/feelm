@@ -1,8 +1,8 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
-import GoBack from '../../components/Button/GoBack';
-import GoSearch from '../../components/Button/GoSearch';
+import GoBack from '../../components/Header/GoBack';
+import GoSearch from '../../components/Header/GoSearch';
 import VerticalMovieList from '../../components/List/VerticalMovieList';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 

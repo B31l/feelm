@@ -148,7 +148,7 @@ function SignScreen({navigation, route}) {
       <View style={styles.container}>
         <View style={styles.block}>
           <View style={styles.titleWrapper}>
-            <Text style={styles.title}>
+            <Text style={styles.text.title}>
               {step === 0
                 ? '이메일로 시작하기'
                 : step === 1
@@ -178,8 +178,8 @@ function SignScreen({navigation, route}) {
                 alignItems: 'center',
                 width: '100%',
               }}>
-              <Icon name="arrow-back" color="#ccc" size={16} />
-              <Text style={{fontSize: 14, color: '#ccc', marginLeft: 4}}>
+              <Icon name="arrow-back" color="#999" size={16} />
+              <Text style={styles.text.default}>
                 대신 다른 이메일 주소 사용
               </Text>
             </Pressable>
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: '100%',
     paddingHorizontal: 32,
-    backgroundColor: '#151515',
+    backgroundColor: '#fafafa',
   },
   block: {
     alignItems: 'center',
@@ -208,42 +208,23 @@ const styles = StyleSheet.create({
     paddingTop: 80,
   },
   titleWrapper: {
-    justifyContent: 'flex-end',
     alignItems: 'center',
+    justifyContent: 'flex-end',
     width: '100%',
     height: 96,
     marginBottom: 16,
   },
-  title: {
-    fontSize: 40,
-    fontWeight: 'bold',
-    color: 'white',
-  },
-  menuWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-    height: 32,
-    marginVertical: 8,
-  },
   text: {
-    fontSize: 16,
-    color: 'white',
-    marginLeft: 16,
-  },
-  form: {
-    width: '100%',
-  },
-  progress: {
-    height: 40,
-    marginTop: 16,
-  },
-  circle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: 'white',
+    default: {
+      fontSize: 14,
+      color: '#999',
+      marginLeft: 4,
+    },
+    title: {
+      fontSize: 40,
+      fontWeight: 'bold',
+      color: '#ff7f00',
+    },
   },
 });
 

@@ -1,15 +1,15 @@
 import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
+import {StyleSheet, View, Text, Pressable} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-function BlockTitle({left, right, icon}) {
+function BlockTitle({left, right, icon, onPress}) {
   return (
     <View style={styles.blockTitle}>
       <Text style={styles.left}>{left}</Text>
-      <View style={styles.rightWrapper}>
+      <Pressable style={styles.rightWrapper} onPress={onPress}>
         <Text style={styles.right}>{right}</Text>
         {icon && <Icon name={icon} color="#777" size={24} />}
-      </View>
+      </Pressable>
     </View>
   );
 }

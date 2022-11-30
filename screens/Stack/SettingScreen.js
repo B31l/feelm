@@ -1,7 +1,7 @@
 import React, {useCallback} from 'react';
 import {StyleSheet, View, FlatList} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
-import GoBack from '../../components/Button/GoBack';
+import GoBack from '../../components/Header/GoBack';
 import SettingOption from '../../components/Section/SettingOption';
 
 const optionData = [

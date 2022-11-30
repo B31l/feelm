@@ -18,7 +18,7 @@ function SignButton({loading, step, onSubmit}) {
     <>
       {loading ? (
         <View style={styles.spinnerWrapper}>
-          <ActivityIndicator size={32} color="#FFD63F" />
+          <ActivityIndicator size={32} color="#ff7f00" />
         </View>
       ) : (
         <Pressable style={styles.container} onPress={onSubmit}>
@@ -40,9 +40,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 48,
     marginBottom: 8,
-    borderColor: '#FFD63F',
-    backgroundColor: '#FFD63F',
-    color: 'white',
+    borderColor: '#ff7f00',
+    backgroundColor: '#ff7f00',
   },
   text: {
     fontSize: 16,

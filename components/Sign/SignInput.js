@@ -19,10 +19,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingHorizontal: 16,
     borderWidth: 2,
-    borderColor: 'white',
+    borderColor: '#ff7f00',
     fontSize: 16,
     fontWeight: 'bold',
-    color: 'white',
+    color: 'black',
   },
 });
 

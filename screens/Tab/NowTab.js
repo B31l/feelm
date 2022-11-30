@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
-import GoSearch from '../../components/Button/GoSearch';
+import GoSearch from '../../components/Header/GoSearch';
 import NowList from '../../components/List/NowList';
 
 function NowTab() {
@@ -17,8 +17,8 @@ function NowTab() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#151515',
     paddingTop: 96,
+    backgroundColor: '#fafafa',
   },
 });
 

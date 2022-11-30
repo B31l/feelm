@@ -1,7 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import axios from 'axios';
 import {useNavigation} from '@react-navigation/native';
-
 import {
   StyleSheet,
   View,
@@ -11,16 +10,19 @@ import {
   Pressable,
   FlatList,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
-import GoBack from '../../components/Button/GoBack';
-import GoSearch from '../../components/Button/GoSearch';
+import GoBack from '../../components/Header/GoBack';
+import GoSearch from '../../components/Header/GoSearch';
+import GoSeries from '../../components/Header/GoSeries';
 import MyTabBacground from '../../components/Section/MyTabBackground';
+import MovieInfoRefBox from '../../components/Section/MovieInfoRefBox';
 import BlockTitle from '../../components/Archive/BlockTitle';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 function MovieInfo({route}) {
   const navigation = useNavigation();
   const [foo, setFoo] = useState(route.params.movieId);
   const [data, setData] = useState();
+  const [isModalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
     axios
@@ -29,13 +31,11 @@ function MovieInfo({route}) {
       .then(response => setData(response));
   }, [foo]);
 
-  /* Array 정렬 알고리즘 */
-
-  /* 출연진 Render */
+  /* 영화인 Render */
   const renderItem = ({item}) => {
     return (
       <Pressable
-        style={styles.person}
+        style={styles.block}
         onPress={() =>
           navigation.push('PeopleInfo', {peopleId: item.peopleId})
         }>
@@ -62,7 +62,8 @@ function MovieInfo({route}) {
   return (
     <>
       <GoBack />
-      <GoSearch />
+      <GoSearch color="white" />
+      <GoSeries movieId={data?.movieDto.movieId} />
       <ScrollView>
         <View style={styles.container}>
           <MyTabBacground
@@ -76,41 +77,15 @@ function MovieInfo({route}) {
             />
             <View style={styles.information}>
               <View style={styles.informationTop}>
-                {/* <Text style={styles.text.white}>
-                  {data?.movieDto.movieReleaseDate.split('-')[0]}년,{' '}
-                  {data?.movieDto.genreList.slice(0, -1).split('|').join(' / ')}
-                </Text> */}
                 <Text style={styles.text.title}>
                   {data?.movieDto.movieTitle}
                 </Text>
               </View>
-
-              <View style={styles.informationBottom}>
-                <View style={styles.informationBottomSection}>
-                  <Pressable style={styles.iconWrapper}>
-                    <Icon name="favorite" color="black" size={36} />
-                    <Text style={[styles.text.black, styles.text.small]}>
-                      좋아요
-                    </Text>
-                  </Pressable>
-                </View>
-                <View style={styles.informationBottomSection}>
-                  <Pressable style={styles.iconWrapper}>
-                    <Icon name="bookmark" color="black" size={36} />
-                    <Text style={[styles.text.black, styles.text.small]}>
-                      볼래요
-                    </Text>
-                  </Pressable>
-                </View>
-                <View style={styles.informationBottomSection}>
-                  <Pressable style={styles.iconWrapper}>
-                    <Icon name="visibility" color="black" size={36} />
-                    <Text style={[styles.text.black, styles.text.small]}>
-                      봤어요
-                    </Text>
-                  </Pressable>
-                </View>
-              </View>
+              <MovieInfoRefBox
+                movieId={data?.movieDto.movieId}
+                movieTitle={data?.movieDto.movieTitle}
+                moviePosterImg={data?.movieDto.moviePosterImg}
+              />
             </View>
           </View>
         </View>
@@ -119,7 +94,7 @@ function MovieInfo({route}) {
           <Text style={[styles.text.black, styles.text.small]}>
             {data?.movieDto.overview}
           </Text>
-          <BlockTitle left="출연진" />
+          <BlockTitle left="영화인" />
           <FlatList
             style={{marginHorizontal: -20}}
             data={data?.peopleSearchDtoList}
@@ -142,6 +117,9 @@ function MovieInfo({route}) {
               data?.movieDto.ottlist.slice(0, -1).split('|').join(' / ')) ||
               '연결된 OTT 서비스 없음'}
           </Text>
+          <Text style={[styles.text.black, styles.text.small]}>
+            좋아요 {data?.movieDto.likes}
+          </Text>
         </View>
       </ScrollView>
     </>
@@ -162,18 +140,20 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderColor: '#c0c0c0',
   },
+  block: {
+    width: 80,
+    marginHorizontal: 4,
+  },
   personImage: {
     width: 80,
     height: 80,
     borderWidth: 1,
     borderColor: '#c0c0c0',
   },
-  person: {
-    width: 80,
-    marginHorizontal: 4,
-  },
+
   informationWrapper: {
     widgh: '100%',
+    alignItems: 'center',
     flexDirection: 'row',
     height: 180,
     marginTop: -90,
@@ -181,7 +161,7 @@ const styles = StyleSheet.create({
   information: {
     justifyContent: 'space-between',
     flex: 1,
-    height: 180,
+    height: 160,
     marginLeft: 16,
   },
   informationTop: {
@@ -189,44 +169,16 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
     height: 80,
   },
-  informationBottom: {
-    flexDirection: 'row',
-    widgh: '100%',
-    height: 80,
-    marginRight: 16,
-    borderRadius: 8,
-    backgroundColor: '#c0c0c0',
-  },
-  informationBottomSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '33%',
-    paddingHorizontal: 8,
-  },
-  iconWrapper: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 80,
-  },
 
   section: {
-    width: '100%',
-    flex: 1,
     paddingHorizontal: 16,
-    marginBottom: 16,
+    paddingBottom: 16,
     backgroundColor: '#fafafa',
   },
-  sectionTab: {
-    flexDirection: 'row',
-    width: '100%',
-    height: 32,
-    marginBottom: 8,
-  },
-  sectionTabItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '33%',
-    borderBottomWidth: 1,
+  sep: {
+    height: 1,
+    marginTop: 16,
+    backgroundColor: '#c0c0c0',
   },
   text: {
     white: {color: 'white'},
@@ -238,16 +190,6 @@ const styles = StyleSheet.create({
       fontWeight: 'bold',
       color: 'white',
     },
-  },
-  block: {
-    marginBottom: 16,
-    marginHorizontal: 16,
-    paddingHorizontal: 8,
-  },
-  sep: {
-    height: 1,
-    marginTop: 16,
-    backgroundColor: '#c0c0c0',
   },
 });
 

@@ -7,14 +7,15 @@ import {
   Image,
   TouchableOpacity,
 } from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 
 function VerticalMovieList({data, width = 64, height = 64, borderRadius = 8}) {
-  // const navigation = useNavigation();
+  console.log(data);
+  const navigation = useNavigation();
   const renderItem = ({item}) => (
     <TouchableOpacity
       style={{...styles.movieUlWrapper, height: height + 8}}
-      // onPress={() => navigation.navigate('MovieInfo', {propsId: item.id})}
-    >
+      onPress={() => navigation.push('MovieInfo', {movieId: item.movieId})}>
       <View style={{...styles.movieUl, width, height, borderRadius}}>
         <Image
           style={{...styles.movieLi, borderRadius}}

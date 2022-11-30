@@ -7,7 +7,7 @@ import RootStack from './screens/RootStack';
 /* StatusBar */
 StatusBar.setBackgroundColor('transparent');
 StatusBar.setTranslucent(true);
-StatusBar.setBarStyle('light-content');
+StatusBar.setBarStyle('dark-content');
 
 function App() {
   return (

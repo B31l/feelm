@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {StyleSheet, View, Text, Pressable} from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import {useRoute} from '@react-navigation/native';
 import {useUserContext} from '../../contexts/UserContext';
 
 import SignInput from '../../components/Sign/SignInput';
@@ -11,15 +11,27 @@ import firestore from '@react-native-firebase/firestore';
 const usersCollection = firestore().collection('users');
 
 /** create user data (by id, name) */
-function createUser({id, name}) {
-  return usersCollection.doc(id).set({
+const createUser = ({
+  id,
+  name,
+  refMoviesLike,
+  refMoviesPlan,
+  refMoviesDone,
+  refSeriesLike,
+  refSeriesCreated,
+}) => {
+  usersCollection.doc(id).set({
     id,
     name,
+    refMoviesLike,
+    refMoviesPlan,
+    refMoviesDone,
+    refSeriesLike,
+    refSeriesCreated,
   });
-}
+};
 
 function WelcomeScreen() {
-  const navigation = useNavigation();
   const {setUser} = useUserContext();
   const {params} = useRoute();
   const {uid} = params || {};
@@ -28,19 +40,27 @@ function WelcomeScreen() {
     const user = {
       id: uid,
       name,
+      refMoviesLike: [],
+      refMoviesPlan: [],
+      refMoviesDone: [],
+      refSeriesLike: [],
+      refSeriesCreated: [],
     };
     createUser(user);
     setUser(user);
-    // navigation.navigate('MainTab');
   };
   const onSkip = () => {
     const user = {
       id: uid,
       name: `User${uid.slice(0, 8)}`,
+      refMoviesLike: [],
+      refMoviesPlan: [],
+      refMoviesDone: [],
+      refSeriesLike: [],
+      refSeriesCreated: [],
     };
     createUser(user);
     setUser(user);
-    // navigation.navigate('MainTab');
   };
   return (
     <View style={styles.container}>
@@ -68,16 +88,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 32,
-    backgroundColor: '#151515',
+    backgroundColor: '#fafafa',
   },
   title: {
     fontSize: 64,
     fontWeight: 'bold',
-    color: 'white',
+    color: 'black',
   },
   description: {
     fontSize: 14,
-    color: 'white',
+    color: 'black',
     marginBottom: 16,
   },
   skipWrapper: {
@@ -86,7 +106,7 @@ const styles = StyleSheet.create({
   },
   skip: {
     fontSize: 14,
-    color: '#ccc',
+    color: '#999',
   },
 });
 export default WelcomeScreen;

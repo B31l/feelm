@@ -11,15 +11,15 @@ import {
   Pressable,
   FlatList,
 } from 'react-native';
-import GoBack from '../../components/Button/GoBack';
-import GoSearch from '../../components/Button/GoSearch';
+import GoBack from '../../components/Header/GoBack';
+import GoSearch from '../../components/Header/GoSearch';
 import BlockTitle from '../../components/Archive/BlockTitle';
 
-function PeopleInfo({route}) {
-  const windowWidth = Math.round(Dimensions.get('window').width);
-  const imageWidth = (windowWidth - 24) / 4;
-  const imageHeight = imageWidth * 1.5;
+const WINDOW_WIDTH = Math.round(Dimensions.get('window').width);
+const IMAGE_WIDTH = (WINDOW_WIDTH - 24) / 4;
+const IMAGE_HEIGHT = IMAGE_WIDTH * 1.5;
 
+function PeopleInfo({route}) {
   const navigation = useNavigation();
   const [foo, setFoo] = useState(route.params.peopleId);
   const [data, setData] = useState();
@@ -31,31 +31,16 @@ function PeopleInfo({route}) {
       .then(response => setData(response));
   }, [foo]);
 
-  /* Array 정렬 알고리즘 */
-  data?.movieSearchDtoList.sort((a, b) => {
-    if (a.movieId > b.movieId) {
-      return 1;
-    }
-    if (a.movieId < b.movieId) {
-      return -1;
-    }
-    return 0;
-  });
-
   /* 필모그래피 Render */
   const renderItem = ({item}) => {
     return (
       <Pressable
-        style={{...styles.person, width: imageWidth}}
+        style={styles.block}
         onPress={() => {
           navigation.push('MovieInfo', {movieId: item.movieId});
         }}>
         <Image
-          style={{
-            ...styles.personImage,
-            width: imageWidth,
-            height: imageHeight,
-          }}
+          style={styles.moviePosterImage}
           source={{
             uri:
               item.moviePosterImg ||
@@ -77,13 +62,12 @@ function PeopleInfo({route}) {
   return (
     <>
       <GoBack />
-      <GoSearch />
-      {/* <ScrollView> */}
+      <GoSearch color="white" />
       <View style={styles.container}>
         <View style={styles.section}>
           <View style={styles.imageWrapper}>
             <Image
-              style={styles.moviePosterImg}
+              style={styles.peopleProfilePath}
               source={{
                 uri:
                   data?.peopleDto.peopleProfilePath ||
@@ -127,7 +111,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fafafa',
     borderRadius: 8,
   },
-  moviePosterImg: {
+  peopleProfilePath: {
     resizeMode: 'cover',
     width: 160,
     height: 160,
@@ -135,28 +119,20 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderColor: '#c0c0c0',
   },
-  personImage: {
+  block: {
+    width: IMAGE_WIDTH,
+    marginHorizontal: 4,
+  },
+  moviePosterImage: {
+    width: IMAGE_WIDTH,
+    height: IMAGE_HEIGHT,
     borderWidth: 1,
     borderColor: '#c0c0c0',
   },
-  person: {
-    marginHorizontal: 4,
-  },
-  informationWrapper: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    widgh: '100%',
-    height: 80,
-    marginTop: -60,
-  },
+
   information: {
     alignItems: 'center',
     height: 64,
-  },
-  informationTop: {
-    justifyContent: 'flex-end',
-    paddingBottom: 8,
-    height: 80,
   },
 
   section: {
@@ -165,17 +141,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     backgroundColor: '#fafafa',
   },
-  sectionTab: {
-    flexDirection: 'row',
-    width: '100%',
-    height: 32,
-    marginBottom: 8,
-  },
-  sectionTabItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '33%',
-    borderBottomWidth: 1,
+  sep: {
+    height: 1,
+    marginTop: 16,
+    backgroundColor: '#c0c0c0',
   },
   text: {
     white: {color: 'white'},
@@ -188,16 +157,6 @@ const styles = StyleSheet.create({
       fontWeight: 'bold',
       color: 'black',
     },
-  },
-  block: {
-    marginBottom: 16,
-    marginHorizontal: 16,
-    paddingHorizontal: 8,
-  },
-  sep: {
-    height: 1,
-    marginTop: 16,
-    backgroundColor: '#c0c0c0',
   },
 });
 

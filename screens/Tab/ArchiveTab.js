@@ -1,32 +1,29 @@
-import React from 'react';
-import {StyleSheet, ScrollView, View} from 'react-native';
-
+import React, {useState} from 'react';
+import {StyleSheet, View, Text} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
-import GoSearch from '../../components/Button/GoSearch';
-import GoSetting from '../../components/Button/GoSetting';
-import GoSignOut from '../../components/Button/GoSignOut';
+import GoSearch from '../../components/Header/GoSearch';
+import GoSetting from '../../components/Header/GoSetting';
+import GoSignOut from '../../components/Header/GoSignOut';
 import BlockTitle from '../../components/Archive/BlockTitle';
-import SummaryBlock from '../../components/Archive/SummaryBlock';
-import CardListBlock from '../../components/Archive/CardListBlock';
-
 import {useUserContext} from '../../contexts/UserContext';
+import SeriesCreated from '../../components/Archive/SeriesCreated';
+import MoviesCollection from '../../components/Archive/MoviesCollection';
 
 function ArchiveTab() {
   const {user} = useUserContext();
   const title = `${user?.name.trim()}'s 보관함`;
-
   return (
     <View style={styles.container}>
       <ScreenHeader title={title} />
       <GoSearch />
       <GoSetting />
       <GoSignOut />
-      <ScrollView>
-        <BlockTitle left="개요" />
-        <SummaryBlock name={user.name} />
-        <BlockTitle left="시리즈" right="생성" icon="add" />
-        <CardListBlock />
-      </ScrollView>
+
+      <View style={styles.section}>
+        <MoviesCollection />
+        <SeriesCreated />
+        <BlockTitle left="좋아요 표시한 시리즈" />
+      </View>
     </View>
   );
 }
@@ -34,9 +31,14 @@ function ArchiveTab() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: 80,
-    backgroundColor: '#151515',
-    paddingHorizontal: 8,
+    paddingTop: 96,
+    backgroundColor: '#fafafa',
+  },
+  section: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    backgroundColor: '#fafafa',
   },
   ImageBackground: {
     width: '100%',
@@ -52,6 +54,108 @@ const styles = StyleSheet.create({
     backgroundColor: '#222',
     borderRadius: 8,
     elevation: 5,
+  },
+  series: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 64,
+    marginTop: 16,
+    paddingHorizontal: 16,
+    borderWidth: 1,
+    borderRadius: 4,
+    borderColor: '#ff7f00',
+    backgroundColor: '#fafafa',
+  },
+  text: {
+    default: {
+      fontSize: 12,
+      fontWeight: 'bold',
+      color: 'black',
+    },
+    seriesTitle: {
+      fontSize: 20,
+      fontWeight: 'bold',
+      color: 'black',
+    },
+    movieTitle: {
+      fontSize: 16,
+      fontWeight: 'bold',
+      color: 'black',
+    },
+  },
+  titleWrapper: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    height: 32,
+    marginTop: 16,
+    marginBottom: 8,
+  },
+
+  modal: {
+    width: '100%',
+    height: 240,
+    // justifyContent: 'center',
+    backgroundColor: '#fafafa',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+  },
+  seriesTitleWrapper: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    height: 32,
+    marginTop: 16,
+    marginBottom: 8,
+  },
+  close: {
+    position: 'absolute',
+    top: 16,
+    right: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 32,
+    height: 32,
+  },
+  textInput: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    height: 48,
+    borderWidth: 2,
+    borderRadius: 4,
+    borderColor: '#ff7f00',
+    marginBottom: 8,
+    paddingHorizontal: 16,
+  },
+
+  pressable: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 48,
+    borderWidth: 2,
+    borderRadius: 4,
+    borderColor: '#ff7f00',
+    backgroundColor: '#ff7f00',
+  },
+
+  icon: {
+    close: {
+      position: 'absolute',
+      top: 16,
+      right: 8,
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 32,
+      height: 32,
+    },
+    delete: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 32,
+      marginRight: 8,
+      zIndex: 444,
+    },
   },
 });
 

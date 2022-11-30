@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {StyleSheet, View, Text, TextInput, Image} from 'react-native';
 import axios from 'axios';
 import ScreenHeader from '../../components/Header/ScreenHeader';
-import GoBack from '../../components/Button/GoBack';
+import GoBack from '../../components/Header/GoBack';
 import VerticalMovieListPre from '../../components/List/VerticalMovieListPre';
 
 function SearchScreen() {
@@ -26,7 +26,6 @@ function SearchScreen() {
 
   return (
     <>
-      <ScreenHeader />
       <View style={styles.textInputWrapper}>
         <TextInput
           style={styles.textInput}
@@ -80,7 +79,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     paddingBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#ccc',
+    borderBottomColor: '#c0c0c0',
     color: 'black',
     textAlign: 'center',
   },
