@@ -2,75 +2,67 @@ import React, {useState, useEffect} from 'react';
 import {StyleSheet, Dimensions, Pressable, Text} from 'react-native';
 import firestore from '@react-native-firebase/firestore';
 
-/* firestore 의 users 의 collection */
-const usersCollection = firestore().collection('users');
 const seriesCollection = firestore().collection('series');
 
-/** create user data (by id, name) */
-const createUser = ({
-  id,
-  name,
-  refMoviesLike,
-  refMoviesPlan,
-  refMoviesDone,
-  refSeriesLike,
-  refSeriesCreated,
-}) => {
-  usersCollection.doc(id).set({
-    id,
-    name,
-    refMoviesLike,
-    refMoviesPlan,
-    refMoviesDone,
-    refSeriesLike,
-    refSeriesCreated,
-  });
-};
-
-const createSeries = ({id, name, creator, like, refMovies}) => {
+const createSeries = ({id, name, creator, like, refMovies, score}) => {
   seriesCollection.doc(id).set({
     id,
     name,
     creator,
     like,
     refMovies,
+    score,
   });
 };
 
 const WINDOW_WIDTH = Math.round(Dimensions.get('window').width);
 const BLOCK_WIDTH = (WINDOW_WIDTH - 88) / 2;
 
-function GoSeriesBlock({movieId, seriesId}) {
+function GoSeriesBlock({movieId, movieTitle, moviePosterImg, seriesId}) {
   const [series, setSeries] = useState();
+
   useEffect(() => {
-    seriesCollection
-      .doc(seriesId)
-      .get()
-      .then(item => setSeries(item.data()));
+    const effect = async () => {
+      await seriesCollection
+        .doc(seriesId)
+        .get()
+        .then(item => setSeries(item.data()));
+    };
+    effect();
   }, [seriesId]);
-  console.log(seriesId);
+
+  const form = {
+    movieId,
+    movieTitle,
+    moviePosterImg,
+  };
 
   return (
     <Pressable
       style={{
         ...styles.container,
-        backgroundColor: series?.refMovies.includes(movieId)
+        backgroundColor: series?.refMovies.filter(
+          item => item.movieId === movieId,
+        ).length
           ? '#ff7f00'
           : '#fafafa',
       }}
       onPress={() => {
-        const tempSeries = series?.refMovies.includes(movieId)
+        const tempSeries = series?.refMovies.filter(
+          item => item.movieId === movieId,
+        ).length
           ? {
               ...series,
-              refMovies: series.refMovies.filter(item => item !== movieId),
+              refMovies: series.refMovies.filter(
+                item => item.movieId !== movieId,
+              ),
             }
           : {
               ...series,
-              refMovies: series.refMovies.concat(movieId),
+              refMovies: series.refMovies.concat(form),
             };
         setSeries(tempSeries);
         createSeries(tempSeries);
-        console.log('Done');
       }}>
       <Text style={styles.text.default}>{series?.name}</Text>
     </Pressable>

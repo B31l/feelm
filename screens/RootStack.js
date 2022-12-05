@@ -11,7 +11,6 @@ import MainTab from './MainTab';
 
 /* Stack */
 import SearchScreen from './Stack/SearchScreen';
-import SettingScreen from './Stack/SettingScreen';
 
 /* Info */
 import MovieInfo from './Info/MovieInfo';
@@ -19,8 +18,8 @@ import PeopleInfo from './Info/PeopleInfo';
 import SeriesInfo from './Info/SeriesInfo';
 
 const Stack = createNativeStackNavigator();
-export const usersCollection = firestore().collection('users');
-export async function getUser(id) {
+const usersCollection = firestore().collection('users');
+async function getUser(id) {
   const doc = await usersCollection.doc(id).get();
   return doc.data();
 }
@@ -71,11 +70,6 @@ function RootStack() {
       <Stack.Screen
         name="Search"
         component={SearchScreen}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
-        name="Setting"
-        component={SettingScreen}
         options={{headerShown: false}}
       />
 

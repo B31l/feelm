@@ -1,28 +1,55 @@
 import React, {useState, useEffect} from 'react';
-import {StyleSheet, View, Text, TextInput, Image} from 'react-native';
 import axios from 'axios';
-import ScreenHeader from '../../components/Header/ScreenHeader';
+import {useNavigation} from '@react-navigation/native';
+import {
+  StyleSheet,
+  View,
+  Text,
+  TextInput,
+  Image,
+  FlatList,
+  Pressable,
+} from 'react-native';
 import GoBack from '../../components/Header/GoBack';
-import VerticalMovieListPre from '../../components/List/VerticalMovieListPre';
+
+const WIDTH = 64;
+const HEIGHT = 64;
+const BORDER_RADIUS = 8;
 
 function SearchScreen() {
   const [text, setText] = useState(''); // 검색 입력
   const [list, setList] = useState([]); // 검색 결과
+  const navigation = useNavigation();
+
   useEffect(() => {
     if (text.trim() === '') {
       setList([]);
       return;
     }
     axios
-      .get(`http://43.201.129.179:8080/search/${text}`)
+      .get(`http://52.78.203.3:8080/search/${text}`)
       .then(response => response.request._response)
       .then(response => JSON.parse(response))
       .then(response => response.movieSearchDto.content)
-      .then(response => {
-        console.log(response);
-        setList(response);
-      });
+      .then(response => setList(response));
   }, [text]);
+
+  const renderItem = ({item}) => {
+    return (
+      <Pressable
+        style={styles.movieUlWrapper}
+        onPress={() => navigation.push('MovieInfo', {movieId: item.movieId})}>
+        <View style={styles.movieUl}>
+          <Image style={styles.movieLi} source={{uri: item.moviePosterImg}} />
+        </View>
+        <View style={{width: '100%'}}>
+          <Text style={{fontSize: 16, color: 'black', fontWeight: 'bold'}}>
+            {item.movieTitle}
+          </Text>
+        </View>
+      </Pressable>
+    );
+  };
 
   return (
     <>
@@ -33,64 +60,34 @@ function SearchScreen() {
             setText(foo);
           }}
           placeholder="제목으로 영화 검색"
-          placeholderTextColor={'#999'}
+          placeholderTextColor={'black'}
         />
       </View>
-
-      <GoBack />
+      <GoBack color="black" />
       <View style={styles.container}>
-        <View style={{...styles.result, zIndex: list.length === 0 ? 0 : 1}}>
-          <VerticalMovieListPre data={list} />
-        </View>
-        <View style={{...styles.noResult, opacity: list.length === 0 ? 1 : 0}}>
-          <View style={styles.imageWrapper}>
+        {list.length === 0 ? (
+          <>
             <Image
               style={styles.image}
               source={{
                 uri: 'https://cdn.icon-icons.com/icons2/3692/PNG/512/emoji_cat_icon_229589.png',
               }}
             />
-          </View>
-          <Text style={{color: '#999'}}>검색 결과가 없습니다.</Text>
-        </View>
+            <Text style={{color: '#333'}}>검색 결과가 없습니다.</Text>
+          </>
+        ) : (
+          <FlatList
+            data={list}
+            renderItem={renderItem}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
       </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingTop: 80,
-    paddingBottom: 16,
-    backgroundColor: '#151515',
-  },
-  result: {
-    alignItems: 'center',
-    marginTop: 16,
-    flex: 1,
-    backgroundColor: '#272727',
-    marginHorizontal: 16,
-    padding: 8,
-    borderRadius: 8,
-  },
-  resultText: {
-    width: '50%',
-    marginVertical: 8,
-    paddingBottom: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: '#c0c0c0',
-    color: 'black',
-    textAlign: 'center',
-  },
-  noResult: {
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: '100%',
-    height: '100%',
-    marginTop: 80,
-  },
   textInputWrapper: {
     position: 'absolute',
     zIndex: 1,
@@ -106,18 +103,40 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
     paddingHorizontal: 8,
     borderRadius: 8,
-    backgroundColor: 'black',
-    color: 'white',
+    backgroundColor: '#ddd',
+    color: 'black',
   },
-  imageWrapper: {
+
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+    paddingTop: 96,
+    paddingBottom: 16,
+    paddingHorizontal: 16,
+  },
+  image: {
+    opacity: 0.5,
     width: 64,
     height: 64,
     marginBottom: 8,
   },
-  image: {
-    opacity: 0.5,
+
+  movieUlWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: HEIGHT + 8,
+  },
+  movieUl: {
+    width: WIDTH,
+    height: HEIGHT,
+    marginRight: 16,
+    borderRadius: BORDER_RADIUS,
+  },
+  movieLi: {
     width: '100%',
     height: '100%',
+    borderRadius: BORDER_RADIUS,
   },
 });
 

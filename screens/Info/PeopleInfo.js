@@ -26,7 +26,7 @@ function PeopleInfo({route}) {
 
   useEffect(() => {
     axios
-      .get(`http://43.201.129.179:8080/people/${foo}`)
+      .get(`http://52.78.203.3:8080/people/${foo}`)
       .then(response => response.data)
       .then(response => setData(response));
   }, [foo]);

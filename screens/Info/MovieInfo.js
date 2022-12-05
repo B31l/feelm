@@ -13,8 +13,8 @@ import {
 import GoBack from '../../components/Header/GoBack';
 import GoSearch from '../../components/Header/GoSearch';
 import GoSeries from '../../components/Header/GoSeries';
-import MyTabBacground from '../../components/Section/MyTabBackground';
-import MovieInfoRefBox from '../../components/Section/MovieInfoRefBox';
+import MyTabBacground from '../../components/Info/MyTabBackground';
+import MovieInfoRefBox from '../../components/Info/MovieInfoRefBox';
 import BlockTitle from '../../components/Archive/BlockTitle';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
@@ -26,7 +26,7 @@ function MovieInfo({route}) {
 
   useEffect(() => {
     axios
-      .get(`http://43.201.129.179:8080/movies/${foo}`)
+      .get(`http://52.78.203.3:8080/movies/${foo}`)
       .then(response => response.data)
       .then(response => setData(response));
   }, [foo]);
@@ -63,7 +63,11 @@ function MovieInfo({route}) {
     <>
       <GoBack />
       <GoSearch color="white" />
-      <GoSeries movieId={data?.movieDto.movieId} />
+      <GoSeries
+        movieId={data?.movieDto.movieId}
+        movieTitle={data?.movieDto.movieTitle}
+        moviePosterImg={data?.movieDto.moviePosterImg}
+      />
       <ScrollView>
         <View style={styles.container}>
           <MyTabBacground

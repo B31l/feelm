@@ -1,45 +1,26 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
 import {StyleSheet, Pressable, FlatList, View, Text} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Modal from 'react-native-modal';
 import {useUserContext} from '../../contexts/UserContext';
-import firestore from '@react-native-firebase/firestore';
 import GoSeriesBlock from './GoSeriesBlock';
 
-/* firestore 의 users 의 collection */
-const usersCollection = firestore().collection('users');
-const seriesCollection = firestore().collection('series');
-
-/** create user data (by id, name) */
-const createUser = ({
-  id,
-  name,
-  refMoviesLike,
-  refMoviesPlan,
-  refMoviesDone,
-  refSeriesLike,
-  refSeriesCreated,
-}) => {
-  usersCollection.doc(id).set({
-    id,
-    name,
-    refMoviesLike,
-    refMoviesPlan,
-    refMoviesDone,
-    refSeriesLike,
-    refSeriesCreated,
-  });
-};
-
-function GoSeries({movieId}) {
-  const {user, setUser} = useUserContext();
+function GoSeries({movieId, movieTitle, moviePosterImg}) {
+  const {user} = useUserContext();
   const [isModalVisible, setModalVisible] = useState(false);
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
 
   const renderItem = ({item}) => {
-    return <GoSeriesBlock movieId={movieId} seriesId={item} />;
+    return (
+      <GoSeriesBlock
+        movieId={movieId}
+        movieTitle={movieTitle}
+        moviePosterImg={moviePosterImg}
+        seriesId={item}
+      />
+    );
   };
 
   return (

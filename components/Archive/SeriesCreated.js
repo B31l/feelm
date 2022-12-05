@@ -40,13 +40,14 @@ const createUser = ({
   });
 };
 
-const createSeries = ({id, name, creator, like, refMovies}) => {
+const createSeries = ({id, name, creator, like, refMovies, score}) => {
   seriesCollection.doc(id).set({
     id,
     name,
     creator,
     like,
     refMovies,
+    score,
   });
 };
 
@@ -93,7 +94,7 @@ function SeriesCreated() {
             }}>
             <TextInput
               style={styles.textInput}
-              placeholder="시리즈 이름을 입력하세요."
+              placeholder="시리즈 이름을 입력하세요. (2~8자)"
               value={text}
               onChangeText={onChangeText}
             />
@@ -107,9 +108,14 @@ function SeriesCreated() {
                   creator: user.name,
                   like: 0,
                   refMovies: [],
+                  score: 0,
                 };
-                if (!text) {
-                  Alert.alert('실패', '시리즈 이름을 입력해주세요.');
+                if (text.length < 2) {
+                  Alert.alert('실패', '너무 짧은 이름');
+                  return;
+                }
+                if (text.length > 8) {
+                  Alert.alert('실패', '너무 긴 이름');
                   return;
                 }
                 createSeries(form);

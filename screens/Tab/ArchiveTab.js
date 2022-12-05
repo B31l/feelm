@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 import ScreenHeader from '../../components/Header/ScreenHeader';
 import GoSearch from '../../components/Header/GoSearch';
-import GoSetting from '../../components/Header/GoSetting';
 import GoSignOut from '../../components/Header/GoSignOut';
 import BlockTitle from '../../components/Archive/BlockTitle';
 import {useUserContext} from '../../contexts/UserContext';
@@ -16,7 +15,6 @@ function ArchiveTab() {
     <View style={styles.container}>
       <ScreenHeader title={title} />
       <GoSearch />
-      <GoSetting />
       <GoSignOut />
 
       <View style={styles.section}>

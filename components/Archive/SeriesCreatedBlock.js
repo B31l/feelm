@@ -39,6 +39,17 @@ const createUser = ({
   });
 };
 
+const createSeries = ({id, name, creator, like, refMovies, score}) => {
+  seriesCollection.doc(id).set({
+    id,
+    name,
+    creator,
+    like,
+    refMovies,
+    score,
+  });
+};
+
 const WINDOW_WIDTH = Math.round(Dimensions.get('window').width);
 const CONTAINER_WIDTH = (WINDOW_WIDTH - 48) / 3;
 const CONTAINER_HEIGHT = CONTAINER_WIDTH / 1.5;
@@ -50,7 +61,6 @@ function SeriesCreatedBlock({seriesId}) {
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
-
   const [series, setSeries] = useState();
   useEffect(() => {
     seriesCollection
@@ -59,39 +69,39 @@ function SeriesCreatedBlock({seriesId}) {
       .then(item => setSeries(item.data()));
   }, [seriesId]);
 
-  //   const renderItem = ({item}) => {
-  //     return (
-  //       <Pressable
-  //         style={styles.render.block}
-  //         onPress={() => {
-  //           setModalVisible(!isModalVisible);
-  //           navigation.push('MovieInfo', {movieId: item.movieId});
-  //         }}>
-  //         <Image
-  //           style={styles.render.image}
-  //           source={{uri: item.moviePosterImg}}
-  //         />
-  //         <View style={styles.render.movieTitleWrapper}>
-  //           <Text style={styles.text.movieTitle}>{item.movieTitle}</Text>
-  //         </View>
+  const renderItem = ({item}) => {
+    return (
+      <Pressable
+        style={styles.render.block}
+        onPress={() => {
+          setModalVisible(!isModalVisible);
+          navigation.push('MovieInfo', {movieId: item?.movieId});
+        }}>
+        <Image
+          style={styles.render.image}
+          source={{uri: item?.moviePosterImg}}
+        />
+        <View style={styles.render.movieTitleWrapper}>
+          <Text style={styles.text.movieTitle}>{item?.movieTitle}</Text>
+        </View>
 
-  //         {/* <Pressable
-  //           style={styles.icon.delete}
-  //           onPress={() => {
-  //             const tempUser = {
-  //               ...user,
-  //               [sectionName]: user[sectionName].filter(
-  //                 i => i.movieId !== item.movieId,
-  //               ),
-  //             };
-  //             setUser(tempUser);
-  //             createUser(tempUser);
-  //           }}>
-  //           <Icon name="delete" size={24} color="#c0c0c0" />
-  //         </Pressable> */}
-  //       </Pressable>
-  //     );
-  //   };
+        <Pressable
+          style={styles.icon.delete}
+          onPress={() => {
+            const tempSeries = {
+              ...series,
+              refMovies: series?.refMovies.filter(
+                i => i.movieId !== item?.movieId,
+              ),
+            };
+            setSeries(tempSeries);
+            createSeries(tempSeries);
+          }}>
+          <Icon name="delete" size={24} color="#c0c0c0" />
+        </Pressable>
+      </Pressable>
+    );
+  };
 
   return (
     <Pressable style={styles.container} onPress={toggleModal}>
@@ -124,12 +134,11 @@ function SeriesCreatedBlock({seriesId}) {
               };
               setUser(tempUser);
               createUser(tempUser);
-
               toggleModal();
             }}>
             <Icon name="delete" size={24} color="white" />
           </Pressable>
-          {/* <FlatList data={user?.[sectionName]} renderItem={renderItem} /> */}
+          <FlatList data={series?.refMovies} renderItem={renderItem} />
         </View>
       </Modal>
     </Pressable>
