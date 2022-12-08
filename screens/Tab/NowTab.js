@@ -20,7 +20,7 @@ function NowTab() {
   const [data, setData] = useState([]); // 상영 데이터
   useEffect(() => {
     axios
-      .get('http://52.78.203.3:8080/nowplaying')
+      .get('http://13.124.203.221:8080/nowplaying')
       .then(response => response.request._response)
       .then(response => JSON.parse(response))
       .then(response => response.NowPlayingMovie)

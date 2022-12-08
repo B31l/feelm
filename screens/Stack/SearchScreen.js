@@ -27,7 +27,7 @@ function SearchScreen() {
       return;
     }
     axios
-      .get(`http://52.78.203.3:8080/search/${text}`)
+      .get(`http://13.124.203.221:8080/search/${text}`)
       .then(response => response.request._response)
       .then(response => JSON.parse(response))
       .then(response => response.movieSearchDto.content)

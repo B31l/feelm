@@ -26,7 +26,7 @@ function MovieInfo({route}) {
 
   useEffect(() => {
     axios
-      .get(`http://52.78.203.3:8080/movies/${foo}`)
+      .get(`http://13.124.203.221:8080/movies/${foo}`)
       .then(response => response.data)
       .then(response => setData(response));
   }, [foo]);
