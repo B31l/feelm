@@ -1,3 +1,11 @@
+# Feelm
+
+영화를 검색하고 개인 보관함과 시리즈로 정리하는 모바일 앱입니다.
+
+2022년 팀 프로젝트로 개발했습니다.
+
+- React Native, JavaScript, Firebase Authentication, Firestore
+
 ## Initialization
 
 ### step 1: 일단 되는지 확인하기
